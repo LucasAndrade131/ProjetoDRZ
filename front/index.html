@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teste DRZ</title>
+</head>
+<body>
+
+  <h2>Teste integração - Full Stack + IA</h2>
+
+  <!-- Tela 1: Enviar Texto -->
+  <h3>Passo 1: Enviar Texto Base</h3>
+  <textarea id="textoBase" rows="10" cols="50" placeholder="Cole o texto sobre o elevador aqui"></textarea><br>
+  <button onclick="enviarTexto()">Enviar texto para a IA</button>
+  <p id="statusTexto"></p>
+
+  <!-- Tela 2: Perguntas -->
+  <h3>Passo 2: Faça Perguntas</h3>
+  <input id="pergunta" placeholder="Digite sua pergunta"/><br>
+  <button onclick="perguntar()">Perguntar</button>
+  <p id="resposta"></p>
+
+  <script>
+    async function enviarTexto() {
+      const texto = document.getElementById("textoBase").value;
+      const res = await fetch("http://localhost:3000/upload-text", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ texto })
+      });
+      const data = await res.json();
+      document.getElementById("statusTexto").innerText = data.status;
+    }
+
+    async function perguntar() {
+      const pergunta = document.getElementById("pergunta").value;
+      const res = await fetch("http://localhost:3000/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: pergunta })
+      });
+      const data = await res.json();
+      document.getElementById("resposta").innerText = JSON.stringify(data);  // Mostra resposta da IA
+    }
+  </script>
+
+</body>
+</html>
